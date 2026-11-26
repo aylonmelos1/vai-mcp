@@ -1,0 +1,24 @@
+[project]
+name = "vai-mcp"
+version = "0.2.0"
+description = "MCP server (com OAuth 2.1) que espelha a API do VAI (Vai da Venda) como tools para OpenAI e Claude."
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp==3.4.7",
+    "httpx==0.28.1",
+    "PyJWT>=2.8,<3",
+    "cryptography>=42",
+    "pydantic-settings>=2.2,<3",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+]
+
+[project.scripts]
+vai-mcp = "vai_mcp.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

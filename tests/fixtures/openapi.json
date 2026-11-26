@@ -1,0 +1,96 @@
+{
+  "openapi": "3.0.0",
+  "info": { "title": "VAI (mock)", "version": "1.0" },
+  "servers": [],
+  "security": [{ "JWT-auth": [] }],
+  "paths": {
+    "/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LoginDto" } } }
+        },
+        "responses": { "200": { "description": "ok" } },
+        "summary": "User login",
+        "tags": ["Authentication"],
+        "security": []
+      }
+    },
+    "/contacts": {
+      "get": {
+        "operationId": "ContactsController_findAll",
+        "parameters": [
+          { "name": "name", "required": false, "in": "query", "schema": { "type": "string" } },
+          { "name": "channel", "required": false, "in": "query", "schema": { "type": "string", "enum": ["whatsapp", "telegram"] } },
+          { "name": "page", "required": false, "in": "query", "schema": { "type": "number" } },
+          { "name": "limit", "required": false, "in": "query", "schema": { "type": "number" } }
+        ],
+        "responses": { "200": { "description": "Return all contacts" } },
+        "summary": "Get all contacts",
+        "tags": ["Contacts"]
+      }
+    },
+    "/contacts/{id}": {
+      "get": {
+        "operationId": "ContactsController_findOne",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Return the contact" } },
+        "summary": "Get a contact by id",
+        "tags": ["Contacts"]
+      }
+    },
+    "/chats": {
+      "get": {
+        "operationId": "ChatsController_findAll",
+        "parameters": [
+          { "name": "status", "required": false, "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "ok" } },
+        "summary": "Listar chats",
+        "tags": ["Chats"]
+      }
+    },
+    "/chats/{id}/messages": {
+      "post": {
+        "operationId": "ChatMessagesController_create",
+        "parameters": [
+          { "name": "id", "required": true, "in": "path", "schema": { "type": "string" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/CreateChatMessageDto" } } }
+        },
+        "responses": { "201": { "description": "ok" } },
+        "summary": "Enviar mensagem",
+        "tags": ["Chat Messages"]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "JWT-auth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "schemas": {
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "string", "example": "a@b.com" },
+          "password": { "type": "string", "example": "x" }
+        },
+        "required": ["email", "password"]
+      },
+      "CreateChatMessageDto": {
+        "type": "object",
+        "properties": {
+          "content": { "type": "string" },
+          "type": { "type": "string", "enum": ["text", "image"] }
+        },
+        "required": ["content"]
+      }
+    }
+  }
+}

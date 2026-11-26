@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.env
+.env.*
+!.env.example
+.vai-mcp-tokens.json
+.tokens.json
+dist/
+build/
+tests/fixtures/openapi_real.json
